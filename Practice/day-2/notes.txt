@@ -1,0 +1,909 @@
+# JavaScript Week 1 — Day 2
+## Operators & Expressions
+
+---
+
+# 1. What is an Operator?
+
+An operator is a symbol that performs an operation on values or variables.
+
+Example:
+
+```javascript
+let a = 10;
+let b = 5;
+
+console.log(a + b);
+```
+
+Here:
+- `a` and `b` are operands.
+- `+` is an operator.
+- `10 + 5` is an expression.
+- `15` is the result.
+
+---
+
+# 2. Arithmetic Operators
+
+Arithmetic operators are used to perform mathematical operations.
+
+| Operator | Name | Example | Result |
+|---|---|---|---|
+| `+` | Addition | `10 + 5` | 15 |
+| `-` | Subtraction | `10 - 5` | 5 |
+| `*` | Multiplication | `10 * 5` | 50 |
+| `/` | Division | `10 / 5` | 2 |
+| `%` | Modulus | `17 % 5` | 2 |
+| `**` | Exponentiation | `2 ** 3` | 8 |
+
+## Addition
+
+```javascript
+console.log(10 + 5);
+```
+
+Output:
+
+```text
+15
+```
+
+## Subtraction
+
+```javascript
+console.log(10 - 5);
+```
+
+Output:
+
+```text
+5
+```
+
+## Multiplication
+
+```javascript
+console.log(10 * 5);
+```
+
+Output:
+
+```text
+50
+```
+
+## Division
+
+```javascript
+console.log(10 / 5);
+```
+
+Output:
+
+```text
+2
+```
+
+## Modulus (%)
+
+Modulus returns the remainder after division.
+
+```javascript
+console.log(17 % 5);
+```
+
+Explanation:
+
+17 ÷ 5 = 3 remainder 2.
+
+Output:
+
+```text
+2
+```
+
+More examples:
+
+```javascript
+console.log(10 % 2); // 0
+console.log(10 % 3); // 1
+console.log(15 % 4); // 3
+console.log(20 % 6); // 2
+```
+
+## Exponentiation (**)
+
+Exponentiation calculates powers.
+
+```javascript
+console.log(2 ** 3);
+```
+
+2 × 2 × 2 = 8.
+
+Output:
+
+```text
+8
+```
+
+---
+
+# 3. Assignment Operators
+
+Assignment operators assign or update values in variables.
+
+## Basic assignment
+
+```javascript
+let x = 10;
+```
+
+`=` assigns a value to a variable.
+
+## Addition assignment
+
+```javascript
+let x = 10;
+
+x += 5;
+
+console.log(x);
+```
+
+Output:
+
+```text
+15
+```
+
+Equivalent to:
+
+```javascript
+x = x + 5;
+```
+
+## Subtraction assignment
+
+```javascript
+let x = 20;
+
+x -= 5;
+
+console.log(x);
+```
+
+Output:
+
+```text
+15
+```
+
+Equivalent to:
+
+```javascript
+x = x - 5;
+```
+
+## Multiplication assignment
+
+```javascript
+let x = 5;
+
+x *= 2;
+
+console.log(x);
+```
+
+Output:
+
+```text
+10
+```
+
+Equivalent to:
+
+```javascript
+x = x * 2;
+```
+
+## Division assignment
+
+```javascript
+let x = 20;
+
+x /= 5;
+
+console.log(x);
+```
+
+Output:
+
+```text
+4
+```
+
+Equivalent to:
+
+```javascript
+x = x / 5;
+```
+
+## Modulus assignment
+
+```javascript
+let x = 17;
+
+x %= 5;
+
+console.log(x);
+```
+
+Output:
+
+```text
+2
+```
+
+Equivalent to:
+
+```javascript
+x = x % 5;
+```
+
+## Assignment operators summary
+
+| Operator | Meaning |
+|---|---|
+| `=` | Assign |
+| `+=` | Add and assign |
+| `-=` | Subtract and assign |
+| `*=` | Multiply and assign |
+| `/=` | Divide and assign |
+| `%=` | Modulus and assign |
+
+---
+
+# 4. Comparison Operators
+
+Comparison operators compare two values.
+
+They return a Boolean value:
+
+- `true`
+- `false`
+
+| Operator | Meaning |
+|---|---|
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal |
+| `<=` | Less than or equal |
+| `==` | Loose equality |
+| `===` | Strict equality |
+| `!=` | Loose inequality |
+| `!==` | Strict inequality |
+
+## Greater than
+
+```javascript
+console.log(10 > 5);
+```
+
+Output:
+
+```text
+true
+```
+
+## Less than
+
+```javascript
+console.log(5 < 10);
+```
+
+Output:
+
+```text
+true
+```
+
+## Greater than or equal
+
+```javascript
+console.log(10 >= 10);
+```
+
+Output:
+
+```text
+true
+```
+
+Because 10 is equal to 10.
+
+## Less than or equal
+
+```javascript
+console.log(5 <= 10);
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+# 5. == vs ===
+
+This is one of the most important JavaScript concepts.
+
+## Loose equality (==)
+
+`==` compares values after possible type conversion.
+
+```javascript
+console.log(5 == "5");
+```
+
+Output:
+
+```text
+true
+```
+
+JavaScript converts the string `"5"` to a number during comparison.
+
+## Strict equality (===)
+
+`===` compares both value and type.
+
+```javascript
+console.log(5 === "5");
+```
+
+Output:
+
+```text
+false
+```
+
+Why?
+
+- `5` is a number.
+- `"5"` is a string.
+
+Their types are different.
+
+## Comparison table
+
+```javascript
+console.log(5 == "5");   // true
+console.log(5 === "5");  // false
+
+console.log(10 == 10);   // true
+console.log(10 === 10);  // true
+```
+
+## Best practice
+
+Prefer `===` and `!==` in most JavaScript code.
+
+---
+
+# 6. Logical Operators
+
+Logical operators are used to combine or manipulate conditions.
+
+| Operator | Name | Meaning |
+|---|---|---|
+| `&&` | AND | Both conditions must be true |
+| `||` | OR | At least one condition must be true |
+| `!` | NOT | Reverses a Boolean value |
+
+## Logical AND (&&)
+
+Both conditions must be true.
+
+```javascript
+console.log(true && true);
+```
+
+Output:
+
+```text
+true
+```
+
+```javascript
+console.log(true && false);
+```
+
+Output:
+
+```text
+false
+```
+
+### AND truth table
+
+| A | B | Result |
+|---|---|---|
+| true | true | true |
+| true | false | false |
+| false | true | false |
+| false | false | false |
+
+## Logical OR (||)
+
+At least one condition must be true.
+
+```javascript
+console.log(true || false);
+```
+
+Output:
+
+```text
+true
+```
+
+```javascript
+console.log(false || false);
+```
+
+Output:
+
+```text
+false
+```
+
+### OR truth table
+
+| A | B | Result |
+|---|---|---|
+| true | true | true |
+| true | false | true |
+| false | true | true |
+| false | false | false |
+
+## Logical NOT (!)
+
+NOT reverses a Boolean value.
+
+```javascript
+console.log(!true);
+```
+
+Output:
+
+```text
+false
+```
+
+```javascript
+console.log(!false);
+```
+
+Output:
+
+```text
+true
+```
+
+---
+
+# 7. Increment and Decrement Operators
+
+Increment increases a value by one.
+
+Decrement decreases a value by one.
+
+## Increment (++)
+
+```javascript
+let x = 5;
+
+x++;
+
+console.log(x);
+```
+
+Output:
+
+```text
+6
+```
+
+Equivalent to:
+
+```javascript
+x = x + 1;
+```
+
+## Decrement (--)
+
+```javascript
+let x = 5;
+
+x--;
+
+console.log(x);
+```
+
+Output:
+
+```text
+4
+```
+
+Equivalent to:
+
+```javascript
+x = x - 1;
+```
+
+---
+
+# 8. Post-increment (x++)
+
+Post-increment returns the current value first, then increments.
+
+```javascript
+let x = 5;
+
+console.log(x++);
+console.log(x);
+```
+
+Output:
+
+```text
+5
+6
+```
+
+Execution:
+
+1. `x` is 5.
+2. `x++` returns 5.
+3. `x` becomes 6.
+4. The next console prints 6.
+
+Remember:
+
+Use the value first, then increment.
+
+---
+
+# 9. Pre-increment (++x)
+
+Pre-increment increments first, then returns the new value.
+
+```javascript
+let x = 5;
+
+console.log(++x);
+console.log(x);
+```
+
+Output:
+
+```text
+6
+6
+```
+
+Execution:
+
+1. `x` is 5.
+2. `++x` increases x to 6.
+3. It returns 6.
+4. The next console also prints 6.
+
+Remember:
+
+Increment first, then use the value.
+
+---
+
+# 10. Post-increment vs Pre-increment
+
+| Operator | What happens first? |
+|---|---|
+| `x++` | Use current value, then increment |
+| `++x` | Increment first, then use new value |
+
+Example:
+
+```javascript
+let a = 5;
+
+console.log(a++); // 5
+console.log(a);   // 6
+
+let b = 5;
+
+console.log(++b); // 6
+console.log(b);   // 6
+```
+
+---
+
+# 11. Operator Precedence
+
+Operator precedence determines which operator executes first.
+
+Example:
+
+```javascript
+console.log(10 + 5 * 2);
+```
+
+Output:
+
+```text
+20
+```
+
+Why?
+
+Multiplication happens before addition.
+
+Step 1:
+
+5 * 2 = 10
+
+Step 2:
+
+10 + 10 = 20
+
+## Another example
+
+```javascript
+console.log(8 + 4 * 3 - 2);
+```
+
+Step 1:
+
+4 * 3 = 12
+
+Step 2:
+
+8 + 12 - 2
+
+Step 3:
+
+20 - 2
+
+Output:
+
+```text
+18
+```
+
+## Parentheses
+
+Parentheses can change the order of execution.
+
+```javascript
+console.log((10 + 5) * 2);
+```
+
+Output:
+
+```text
+30
+```
+
+Without parentheses:
+
+```javascript
+console.log(10 + 5 * 2);
+```
+
+Output:
+
+```text
+20
+```
+
+---
+
+# 12. Type Coercion in Expressions
+
+Type coercion happens when JavaScript converts a value from one type to another during an operation.
+
+## String concatenation
+
+```javascript
+console.log(10 + "5");
+```
+
+Output:
+
+```text
+105
+```
+
+The number 10 is converted into a string.
+
+## Subtraction
+
+```javascript
+console.log("10" - 5);
+```
+
+Output:
+
+```text
+5
+```
+
+JavaScript converts the string to a number.
+
+## Multiplication
+
+```javascript
+console.log("10" * 5);
+```
+
+Output:
+
+```text
+50
+```
+
+## Division
+
+```javascript
+console.log("10" / 2);
+```
+
+Output:
+
+```text
+5
+```
+
+## Important rule
+
+| Operation | Typical behavior with strings |
+|---|---|
+| `+` | May concatenate strings |
+| `-` | Converts to numbers |
+| `*` | Converts to numbers |
+| `/` | Converts to numbers |
+
+---
+
+# 13. Understanding a Complex Increment Expression
+
+```javascript
+let x = 10;
+
+console.log(x++ + ++x);
+```
+
+Output:
+
+```text
+22
+```
+
+Step 1:
+
+`x++`
+
+- Current value is 10.
+- Returns 10.
+- `x` becomes 11.
+
+Step 2:
+
+`++x`
+
+- `x` is currently 11.
+- Increment it to 12.
+- Returns 12.
+
+Step 3:
+
+10 + 12 = 22.
+
+The final value of x is 12.
+
+```javascript
+console.log(x); // 12
+```
+
+---
+
+# 14. Common Mistakes
+
+## Mistake 1: Confusing + with numerical addition
+
+```javascript
+console.log("10" + 5);
+```
+
+Output:
+
+```text
+105
+```
+
+## Mistake 2: Forgetting multiplication precedence
+
+```javascript
+console.log(10 + 5 * 2);
+```
+
+Output:
+
+```text
+20
+```
+
+## Mistake 3: Confusing pre-increment and post-increment
+
+```javascript
+let x = 5;
+
+console.log(x++); // 5
+```
+
+Not 6.
+
+## Mistake 4: Using == instead of ===
+
+```javascript
+console.log(5 == "5");  // true
+console.log(5 === "5"); // false
+```
+
+## Mistake 5: Assuming && and || have equal precedence
+
+```javascript
+console.log(true && true || false);
+```
+
+Output:
+
+```text
+true
+```
+
+AND is evaluated before OR.
+
+---
+
+# 15. Day 2 Revision Checklist
+
+- [ ] Understand arithmetic operators.
+- [ ] Practice modulus.
+- [ ] Understand assignment operators.
+- [ ] Practice comparison operators.
+- [ ] Understand == and ===.
+- [ ] Understand logical AND.
+- [ ] Understand logical OR.
+- [ ] Understand logical NOT.
+- [ ] Practice increment and decrement.
+- [ ] Understand x++.
+- [ ] Understand ++x.
+- [ ] Practice operator precedence.
+- [ ] Understand type coercion.
+- [ ] Solve complex expressions without running the code first.
+
+---
+
+# Day 2 Goal
+
+I don't just memorize operators.
+
+I understand how JavaScript evaluates expressions, converts values, compares values, and executes operators.
+
+**Practice. Predict. Execute. Review. Repeat.**
