@@ -1,0 +1,921 @@
+
+============================================================
+JAVASCRIPT WEEK 1 - DAY 3
+TOPIC: CONDITIONAL STATEMENTS & DECISION MAKING
+============================================================
+
+DAY 3 OBJECTIVE
+---------------
+Learn how JavaScript makes decisions using conditions.
+
+TOPICS:
+1. if statement
+2. if...else statement
+3. else if statement
+4. Nested if statement
+5. switch statement
+6. Ternary operator
+7. Logical operators
+8. Truthy and Falsy values
+9. Real-world coding examples
+10. Interview preparation
+
+
+============================================================
+1. WHAT ARE CONDITIONAL STATEMENTS?
+============================================================
+
+Conditional statements allow JavaScript to execute different
+blocks of code depending on whether a condition is true or false.
+
+Example:
+
+let age = 20;
+
+if (age >= 18) {
+    console.log("Adult");
+}
+
+OUTPUT:
+Adult
+
+EXPLANATION:
+- age is 20.
+- JavaScript checks age >= 18.
+- 20 >= 18 is true.
+- Therefore, the code inside the if block executes.
+
+
+============================================================
+2. IF STATEMENT
+============================================================
+
+The if statement executes code only when a condition is true.
+
+SYNTAX:
+
+if (condition) {
+    // Code executes if condition is true
+}
+
+EXAMPLE:
+
+let temperature = 35;
+
+if (temperature > 30) {
+    console.log("It is hot");
+}
+
+OUTPUT:
+It is hot
+
+IMPORTANT:
+If the condition is false, JavaScript skips the if block.
+
+
+============================================================
+3. IF...ELSE STATEMENT
+============================================================
+
+The if...else statement executes one block when the condition
+is true and another block when the condition is false.
+
+SYNTAX:
+
+if (condition) {
+    // True block
+} else {
+    // False block
+}
+
+EXAMPLE:
+
+let marks = 30;
+
+if (marks >= 35) {
+    console.log("Pass");
+} else {
+    console.log("Fail");
+}
+
+OUTPUT:
+Fail
+
+EXPLANATION:
+- marks = 30.
+- 30 >= 35 is false.
+- Therefore, the else block executes.
+
+
+============================================================
+4. ELSE IF STATEMENT
+============================================================
+
+Use else if when you need to check multiple conditions.
+
+SYNTAX:
+
+if (condition1) {
+    // First condition
+} else if (condition2) {
+    // Second condition
+} else {
+    // Default block
+}
+
+EXAMPLE:
+
+let marks = 85;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 75) {
+    console.log("Grade B");
+} else if (marks >= 50) {
+    console.log("Grade C");
+} else {
+    console.log("Fail");
+}
+
+OUTPUT:
+Grade B
+
+IMPORTANT:
+1. Conditions are checked from top to bottom.
+2. The first true condition executes.
+3. Remaining conditions are skipped.
+4. Always arrange conditions carefully.
+
+
+============================================================
+5. NESTED IF STATEMENT
+============================================================
+
+A nested if means an if statement inside another if statement.
+
+EXAMPLE:
+
+let age = 25;
+let income = 30000;
+
+if (age >= 21) {
+
+    if (income >= 25000) {
+        console.log("Loan eligible");
+    } else {
+        console.log("Insufficient income");
+    }
+
+} else {
+    console.log("Age requirement not met");
+}
+
+OUTPUT:
+Loan eligible
+
+EXPLANATION:
+Step 1: Check whether age is at least 21.
+Step 2: If true, check income.
+Step 3: Check whether income is at least 25000.
+Step 4: Print the appropriate result.
+
+
+============================================================
+6. SWITCH STATEMENT
+============================================================
+
+The switch statement checks one expression against multiple
+possible values.
+
+SYNTAX:
+
+switch (expression) {
+
+    case value1:
+        // Code
+        break;
+
+    case value2:
+        // Code
+        break;
+
+    default:
+        // Default code
+}
+
+EXAMPLE:
+
+let day = 3;
+
+switch (day) {
+
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    case 3:
+        console.log("Wednesday");
+        break;
+
+    default:
+        console.log("Invalid day");
+}
+
+OUTPUT:
+Wednesday
+
+IMPORTANT KEYWORDS:
+
+case:
+Defines a possible matching value.
+
+break:
+Stops execution from continuing into the next case.
+
+default:
+Executes when no case matches.
+
+IMPORTANT:
+Switch uses strict equality (===) for case matching.
+
+
+============================================================
+7. TERNARY OPERATOR
+============================================================
+
+The ternary operator is a shorter way to write simple if...else
+statements.
+
+SYNTAX:
+
+condition ? valueIfTrue : valueIfFalse;
+
+EXAMPLE:
+
+let age = 20;
+
+let result = age >= 18 ? "Eligible" : "Not eligible";
+
+console.log(result);
+
+OUTPUT:
+Eligible
+
+EQUIVALENT IF...ELSE:
+
+let age = 20;
+let result;
+
+if (age >= 18) {
+    result = "Eligible";
+} else {
+    result = "Not eligible";
+}
+
+console.log(result);
+
+IMPORTANT:
+Use ternary for simple decisions.
+Use if...else for more complex conditions.
+
+
+============================================================
+8. LOGICAL OPERATORS
+============================================================
+
+Logical operators allow us to combine multiple conditions.
+
+A. AND OPERATOR (&&)
+
+Both conditions must be true.
+
+true && true = true
+true && false = false
+false && true = false
+false && false = false
+
+EXAMPLE:
+
+let age = 22;
+let hasLicense = true;
+
+if (age >= 18 && hasLicense) {
+    console.log("Can drive");
+} else {
+    console.log("Cannot drive");
+}
+
+OUTPUT:
+Can drive
+
+
+B. OR OPERATOR (||)
+
+At least one condition must be true.
+
+true || true = true
+true || false = true
+false || true = true
+false || false = false
+
+EXAMPLE:
+
+let score = 75;
+let attendance = 80;
+
+if (score >= 70 || attendance >= 90) {
+    console.log("Qualified");
+} else {
+    console.log("Not qualified");
+}
+
+OUTPUT:
+Qualified
+
+EXPLANATION:
+score >= 70       = true
+attendance >= 90  = false
+
+true || false = true
+
+
+C. NOT OPERATOR (!)
+
+The NOT operator reverses a Boolean value.
+
+!true = false
+!false = true
+
+EXAMPLE:
+
+let isLoggedIn = false;
+
+if (!isLoggedIn) {
+    console.log("Please login");
+}
+
+OUTPUT:
+Please login
+
+
+============================================================
+9. TRUTHY AND FALSY VALUES
+============================================================
+
+JavaScript converts values to Boolean when evaluating them
+inside conditions.
+
+FALSY VALUES:
+
+false
+0
+-0
+0n
+""
+null
+undefined
+NaN
+
+TRUTHY VALUES:
+
+"Hello"
+"0"
+"false"
+1
+-1
+[]
+{}
+
+EXAMPLE 1:
+
+if ("JavaScript") {
+    console.log("Truthy");
+}
+
+OUTPUT:
+Truthy
+
+
+EXAMPLE 2:
+
+if (0) {
+    console.log("Truthy");
+} else {
+    console.log("Falsy");
+}
+
+OUTPUT:
+Falsy
+
+
+EXAMPLE 3:
+
+if ([]) {
+    console.log("Empty array is truthy");
+}
+
+OUTPUT:
+Empty array is truthy
+
+
+EXAMPLE 4:
+
+if ({}) {
+    console.log("Empty object is truthy");
+}
+
+OUTPUT:
+Empty object is truthy
+
+IMPORTANT INTERVIEW POINT:
+An empty array [] is truthy.
+An empty object {} is truthy.
+An empty string "" is falsy.
+Zero is falsy.
+
+
+============================================================
+10. REAL-WORLD CODING EXAMPLES
+============================================================
+
+EXAMPLE 1: CHECK EVEN OR ODD
+
+let number = 8;
+
+if (number % 2 === 0) {
+    console.log("Even number");
+} else {
+    console.log("Odd number");
+}
+
+OUTPUT:
+Even number
+
+
+EXAMPLE 2: FIND LARGEST OF TWO NUMBERS
+
+let a = 50;
+let b = 30;
+
+if (a > b) {
+    console.log("A is largest");
+} else if (b > a) {
+    console.log("B is largest");
+} else {
+    console.log("Both are equal");
+}
+
+OUTPUT:
+A is largest
+
+
+EXAMPLE 3: FIND LARGEST OF THREE NUMBERS
+
+let a = 10;
+let b = 20;
+let c = 15;
+
+if (a > b && a > c) {
+    console.log("A is largest");
+} else if (b > a && b > c) {
+    console.log("B is largest");
+} else if (c > a && c > b) {
+    console.log("C is largest");
+} else {
+    console.log("Some numbers are equal");
+}
+
+OUTPUT:
+B is largest
+
+
+EXAMPLE 4: LOGIN VALIDATION
+
+let username = "admin";
+let password = "admin123";
+
+if (username === "admin" && password === "admin123") {
+    console.log("Login successful");
+} else {
+    console.log("Invalid credentials");
+}
+
+OUTPUT:
+Login successful
+
+
+EXAMPLE 5: DISCOUNT CALCULATION
+
+let purchaseAmount = 6000;
+
+if (purchaseAmount >= 5000) {
+    console.log("20% discount");
+} else if (purchaseAmount >= 2000) {
+    console.log("10% discount");
+} else {
+    console.log("No discount");
+}
+
+OUTPUT:
+20% discount
+
+
+============================================================
+11. COMMON MISTAKES
+============================================================
+
+MISTAKE 1: USING = INSTEAD OF ===
+
+=  means assignment.
+== means loose equality.
+=== means strict equality.
+
+Use === when you want to compare both value and type.
+
+
+MISTAKE 2: WRONG CONDITION ORDER
+
+Incorrect:
+
+let marks = 95;
+
+if (marks >= 50) {
+    console.log("Grade C");
+} else if (marks >= 90) {
+    console.log("Grade A");
+}
+
+OUTPUT:
+Grade C
+
+Why?
+The first condition is already true.
+
+Correct:
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 50) {
+    console.log("Grade C");
+}
+
+
+MISTAKE 3: FORGETTING BREAK
+
+Without break, JavaScript can continue executing
+the following switch cases.
+
+This is called fall-through.
+
+
+MISTAKE 4: CONFUSING && AND ||
+
+&& requires both conditions to be true.
+|| requires at least one condition to be true.
+
+
+MISTAKE 5: ASSUMING EMPTY ARRAY IS FALSY
+
+[] is truthy.
+{} is truthy.
+"" is falsy.
+
+
+============================================================
+12. DAY 3 INTERVIEW QUESTIONS
+============================================================
+
+EASY QUESTIONS
+
+Q1. What is the output?
+
+let age = 20;
+
+if (age >= 18) {
+    console.log("Adult");
+}
+
+A. Adult
+B. 20
+C. true
+D. No output
+
+
+Q2. What is the output?
+
+let number = 7;
+
+if (number % 2 === 0) {
+    console.log("Even");
+} else {
+    console.log("Odd");
+}
+
+A. Even
+B. Odd
+C. 7
+D. Error
+
+
+Q3. What is the output?
+
+let marks = 30;
+
+if (marks >= 35) {
+    console.log("Pass");
+} else {
+    console.log("Fail");
+}
+
+A. Pass
+B. 30
+C. Fail
+D. Error
+
+
+Q4. What is the output?
+
+let temperature = 25;
+
+if (temperature > 30) {
+    console.log("Hot");
+} else {
+    console.log("Normal");
+}
+
+A. Hot
+B. Normal
+C. 25
+D. No output
+
+
+Q5. What is the output?
+
+let isLoggedIn = true;
+
+if (isLoggedIn) {
+    console.log("Welcome");
+} else {
+    console.log("Please login");
+}
+
+A. Please login
+B. true
+C. Welcome
+D. Error
+
+
+MEDIUM QUESTIONS
+
+Q6. What is the output?
+
+let marks = 85;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 75) {
+    console.log("Grade B");
+} else if (marks >= 50) {
+    console.log("Grade C");
+} else {
+    console.log("Fail");
+}
+
+A. Grade A
+B. Grade B
+C. Grade C
+D. Fail
+
+
+Q7. What is the output?
+
+let age = 22;
+let hasLicense = false;
+
+if (age >= 18 && hasLicense) {
+    console.log("Can drive");
+} else {
+    console.log("Cannot drive");
+}
+
+A. Can drive
+B. Cannot drive
+C. true
+D. Error
+
+
+Q8. What is the output?
+
+let number = 0;
+
+if (number > 0) {
+    console.log("Positive");
+} else if (number < 0) {
+    console.log("Negative");
+} else {
+    console.log("Zero");
+}
+
+A. Positive
+B. Negative
+C. Zero
+D. No output
+
+
+Q9. What is the output?
+
+let day = 3;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+    case 2:
+        console.log("Tuesday");
+        break;
+    case 3:
+        console.log("Wednesday");
+        break;
+    default:
+        console.log("Invalid day");
+}
+
+A. Monday
+B. Tuesday
+C. Wednesday
+D. Invalid day
+
+
+Q10. What is the output?
+
+let age = 20;
+
+let result = age >= 18 ? "Eligible" : "Not eligible";
+
+console.log(result);
+
+A. Eligible
+B. Not eligible
+C. true
+D. 20
+
+
+HARD QUESTIONS
+
+Q11. What is the output?
+
+let a = 10;
+let b = 20;
+let c = 15;
+
+if (a > b && a > c) {
+    console.log("A is largest");
+} else if (b > a && b > c) {
+    console.log("B is largest");
+} else {
+    console.log("C is largest");
+}
+
+A. A is largest
+B. B is largest
+C. C is largest
+D. Error
+
+
+Q12. What is the output?
+
+let age = 25;
+let income = 30000;
+
+if (age >= 21) {
+    if (income >= 25000) {
+        console.log("Loan eligible");
+    } else {
+        console.log("Insufficient income");
+    }
+} else {
+    console.log("Age requirement not met");
+}
+
+A. Age requirement not met
+B. Insufficient income
+C. Loan eligible
+D. Error
+
+
+Q13. What is the output?
+
+let username = "";
+let password = "admin123";
+
+if (username && password) {
+    console.log("Login successful");
+} else {
+    console.log("Enter credentials");
+}
+
+A. Login successful
+B. Enter credentials
+C. admin123
+D. Error
+
+
+Q14. What is the output?
+
+let score = 75;
+let attendance = 80;
+
+if (score >= 70 || attendance >= 90) {
+    console.log("Qualified");
+} else {
+    console.log("Not qualified");
+}
+
+A. Qualified
+B. Not qualified
+C. 75
+D. Error
+
+
+Q15. What is the output?
+
+let x = 10;
+
+if (x > 5) {
+    if (x < 15) {
+        console.log("A");
+    } else {
+        console.log("B");
+    }
+} else {
+    console.log("C");
+}
+
+A. A
+B. B
+C. C
+D. No output
+
+
+============================================================
+13. DAY 3 TEST RESULTS
+============================================================
+
+EASY:   5/5
+MEDIUM: 5/5
+HARD:   3/5
+
+TOTAL: 13/15
+
+PERCENTAGE: 86.67%
+
+REVISION AREAS:
+1. Logical OR (||)
+2. Combining multiple conditions
+3. Truthy and falsy values
+
+
+============================================================
+14. DAY 3 REVISION CHECKLIST
+============================================================
+
+[ ] I understand if statements.
+[ ] I understand if...else.
+[ ] I understand else if.
+[ ] I understand nested if.
+[ ] I understand switch and break.
+[ ] I understand the ternary operator.
+[ ] I understand AND (&&).
+[ ] I understand OR (||).
+[ ] I understand NOT (!).
+[ ] I understand truthy and falsy values.
+[ ] I practised all coding examples.
+[ ] I completed all 15 interview questions.
+[ ] I revised my incorrect answers.
+
+
+============================================================
+DAY 3 COMPLETED
+NEXT TOPIC: DAY 4 - LOOPS
+============================================================
+
+DAY 4 TOPICS:
+1. for loop
+2. while loop
+3. do...while loop
+4. break
+5. continue
+6. Nested loops
+7. Pattern programming
+8. Loop-based interview problems
+
+REMEMBER:
+Learn the concept.
+Write the code manually.
+Understand the output.
+Practise without looking at solutions.
+Revise your mistakes.
