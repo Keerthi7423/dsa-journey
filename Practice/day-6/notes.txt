@@ -1,0 +1,529 @@
+
+JAVASCRIPT WEEK 1 - DAY 6
+TOPIC: ARRAYS IN JAVASCRIPT
+
+========================================
+1. WHAT IS AN ARRAY?
+========================================
+
+An array is a special variable that stores multiple
+values in a single variable.
+
+Example:
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits);
+
+Output:
+["Apple", "Banana", "Mango"]
+
+Advantages:
+1. Stores multiple values.
+2. Easy to access elements.
+3. Supports different data types.
+4. Provides built-in methods.
+
+
+========================================
+2. CREATING AN ARRAY
+========================================
+
+Using array literal:
+
+let numbers = [10, 20, 30, 40];
+
+Using new Array():
+
+let numbers = new Array(10, 20, 30);
+
+Preferred method: []
+
+
+========================================
+3. ARRAY INDEXING
+========================================
+
+JavaScript arrays use ZERO-BASED INDEXING.
+
+Example:
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits[0]); // Apple
+console.log(fruits[1]); // Banana
+console.log(fruits[2]); // Mango
+
+Important:
+First element = index 0
+Second element = index 1
+Third element = index 2
+
+
+========================================
+4. ARRAY LENGTH
+========================================
+
+The length property returns the number of elements.
+
+Example:
+
+let numbers = [10, 20, 30, 40];
+
+console.log(numbers.length);
+
+Output:
+4
+
+
+========================================
+5. MODIFYING ARRAY ELEMENTS
+========================================
+
+We can change an array element using its index.
+
+Example:
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+fruits[1] = "Orange";
+
+console.log(fruits);
+
+Output:
+["Apple", "Orange", "Mango"]
+
+
+========================================
+6. PUSH() METHOD
+========================================
+
+push() adds one or more elements at the END.
+
+Example:
+
+let numbers = [10, 20, 30];
+
+numbers.push(40);
+
+console.log(numbers);
+
+Output:
+[10, 20, 30, 40]
+
+
+========================================
+7. POP() METHOD
+========================================
+
+pop() removes the LAST element.
+
+Example:
+
+let numbers = [10, 20, 30];
+
+numbers.pop();
+
+console.log(numbers);
+
+Output:
+[10, 20]
+
+
+========================================
+8. UNSHIFT() METHOD
+========================================
+
+unshift() adds one or more elements at the BEGINNING.
+
+Example:
+
+let numbers = [20, 30];
+
+numbers.unshift(10);
+
+console.log(numbers);
+
+Output:
+[10, 20, 30]
+
+
+========================================
+9. SHIFT() METHOD
+========================================
+
+shift() removes the FIRST element.
+
+Example:
+
+let numbers = [10, 20, 30];
+
+numbers.shift();
+
+console.log(numbers);
+
+Output:
+[20, 30]
+
+
+========================================
+10. SLICE() METHOD
+========================================
+
+slice() extracts a portion of an array.
+
+It DOES NOT modify the original array.
+
+Syntax:
+
+array.slice(start, end);
+
+Important:
+Start index is included.
+End index is excluded.
+
+Example:
+
+let numbers = [10, 20, 30, 40, 50];
+
+let result = numbers.slice(1, 4);
+
+console.log(result);
+
+Output:
+[20, 30, 40]
+
+
+========================================
+11. SPLICE() METHOD
+========================================
+
+splice() can add, remove, or replace elements.
+
+It MODIFIES the original array.
+
+Syntax:
+
+array.splice(start, deleteCount, item1, item2);
+
+Example 1: Removing elements
+
+let numbers = [10, 20, 30, 40];
+
+numbers.splice(1, 2);
+
+console.log(numbers);
+
+Output:
+[10, 40]
+
+Example 2: Adding elements
+
+let numbers = [10, 30, 40];
+
+numbers.splice(1, 0, 20);
+
+console.log(numbers);
+
+Output:
+[10, 20, 30, 40]
+
+
+========================================
+12. INDEXOF() METHOD
+========================================
+
+indexOf() returns the index of an element.
+
+Example:
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.indexOf("Banana"));
+
+Output:
+1
+
+If the element is not found, it returns -1.
+
+
+========================================
+13. INCLUDES() METHOD
+========================================
+
+includes() checks whether an element exists.
+
+It returns true or false.
+
+Example:
+
+let fruits = ["Apple", "Banana", "Mango"];
+
+console.log(fruits.includes("Apple"));
+
+Output:
+true
+
+
+========================================
+14. MAP() METHOD
+========================================
+
+map() creates a NEW array by transforming every element.
+
+Example:
+
+let numbers = [1, 2, 3, 4];
+
+let result = numbers.map(num => num * 2);
+
+console.log(result);
+
+Output:
+[2, 4, 6, 8]
+
+
+========================================
+15. FILTER() METHOD
+========================================
+
+filter() creates a NEW array containing elements
+that satisfy a condition.
+
+Example:
+
+let numbers = [10, 15, 20, 25, 30];
+
+let result = numbers.filter(num => num > 20);
+
+console.log(result);
+
+Output:
+[25, 30]
+
+
+========================================
+16. REDUCE() METHOD
+========================================
+
+reduce() combines array elements into one value.
+
+Example:
+
+let numbers = [10, 20, 30, 40];
+
+let total = numbers.reduce(
+    (sum, num) => sum + num,
+    0
+);
+
+console.log(total);
+
+Output:
+100
+
+Here:
+sum = accumulator
+num = current element
+0 = initial value
+
+
+========================================
+17. FOREACH() METHOD
+========================================
+
+forEach() executes a function for every array element.
+
+Example:
+
+let numbers = [10, 20, 30];
+
+numbers.forEach(num => {
+    console.log(num);
+});
+
+Output:
+10
+20
+30
+
+Important:
+forEach() does not return a new transformed array.
+
+
+========================================
+18. FIND() METHOD
+========================================
+
+find() returns the FIRST element that satisfies
+a condition.
+
+Example:
+
+let numbers = [10, 20, 30, 40];
+
+let result = numbers.find(num => num > 20);
+
+console.log(result);
+
+Output:
+30
+
+
+========================================
+19. FINDINDEX() METHOD
+========================================
+
+findIndex() returns the index of the FIRST element
+that satisfies a condition.
+
+Example:
+
+let numbers = [10, 20, 30, 40];
+
+let result = numbers.findIndex(num => num > 20);
+
+console.log(result);
+
+Output:
+2
+
+
+========================================
+20. DIFFERENCE BETWEEN FIND AND FILTER
+========================================
+
+find():
+Returns only the first matching element.
+
+filter():
+Returns all matching elements in a new array.
+
+Example:
+
+let numbers = [1, 2, 3, 4, 5];
+
+console.log(numbers.find(num => num > 3));
+// 4
+
+console.log(numbers.filter(num => num > 3));
+// [4, 5]
+
+
+========================================
+21. ARRAY DESTRUCTURING
+========================================
+
+Destructuring extracts array elements into variables.
+
+Example:
+
+let numbers = [10, 20, 30];
+
+let [a, b, c] = numbers;
+
+console.log(a); // 10
+console.log(b); // 20
+console.log(c); // 30
+
+
+========================================
+22. SPREAD OPERATOR
+========================================
+
+The spread operator (...) expands array elements.
+
+Example:
+
+let first = [10, 20];
+let second = [30, 40];
+
+let result = [...first, ...second];
+
+console.log(result);
+
+Output:
+[10, 20, 30, 40]
+
+It can also create a shallow copy:
+
+let original = [1, 2, 3];
+let copy = [...original];
+
+
+========================================
+23. NESTED ARRAYS
+========================================
+
+An array inside another array is called a nested array.
+
+Example:
+
+let numbers = [
+    [1, 2],
+    [3, 4]
+];
+
+console.log(numbers[0][1]);
+
+Output:
+2
+
+
+========================================
+24. IMPORTANT ARRAY METHODS SUMMARY
+========================================
+
+push()       - Add element at the end.
+pop()        - Remove element from the end.
+unshift()    - Add element at the beginning.
+shift()      - Remove element from the beginning.
+slice()      - Extract elements without modifying original.
+splice()     - Add/remove/replace elements; modifies original.
+indexOf()    - Find the index of an element.
+includes()   - Check whether an element exists.
+map()        - Transform every element.
+filter()     - Select matching elements.
+reduce()     - Combine elements into one value.
+forEach()    - Execute a function for each element.
+find()       - Find the first matching element.
+findIndex()  - Find the index of the first matching element.
+
+
+========================================
+25. INTERVIEW QUESTIONS
+========================================
+
+1. What is an array in JavaScript?
+2. What is zero-based indexing?
+3. What is the difference between push() and pop()?
+4. What is the difference between shift() and unshift()?
+5. What is the difference between slice() and splice()?
+6. What is the difference between map() and forEach()?
+7. What is the difference between map() and filter()?
+8. What is the purpose of reduce()?
+9. What is the difference between find() and filter()?
+10. What is array destructuring?
+11. What is the spread operator?
+12. What is a nested array?
+13. What does indexOf() return if an element is missing?
+14. Does slice() modify the original array?
+15. Does splice() modify the original array?
+
+
+========================================
+DAY 6 COMPLETION
+========================================
+
+Topic: Arrays in JavaScript
+Quiz Score: 14/15
+Percentage: 93.33%
+
+Revision Priority:
+1. find() vs filter()
+2. slice() vs splice()
+3. map() vs forEach()
+4. reduce()
+5. Array destructuring
+
+PRACTICE DAILY. UNDERSTAND THE LOGIC.
