@@ -1,0 +1,716 @@
+
+JAVASCRIPT WEEK 1 - DAY 7
+TOPIC: COMPLETE JAVASCRIPT REVISION
+
+========================================
+1. JAVASCRIPT INTRODUCTION
+========================================
+
+JavaScript is a programming language used to make
+websites interactive and dynamic.
+
+JavaScript is commonly used for:
+1. Frontend development
+2. Backend development using Node.js
+3. Mobile applications
+4. Web applications
+5. Game development
+
+
+========================================
+2. VARIABLES
+========================================
+
+Variables are containers used to store data.
+
+Three ways to declare variables:
+
+var
+let
+const
+
+Example:
+
+var name = "Keerthi";
+let age = 24;
+const country = "India";
+
+Difference:
+
+var:
+- Function scoped.
+- Can be redeclared.
+- Can be reassigned.
+
+let:
+- Block scoped.
+- Cannot be redeclared in the same scope.
+- Can be reassigned.
+
+const:
+- Block scoped.
+- Cannot be redeclared in the same scope.
+- Cannot be reassigned.
+
+IMPORTANT:
+Prefer const by default.
+Use let when reassignment is required.
+
+
+========================================
+3. DATA TYPES
+========================================
+
+JavaScript has two main categories of data types.
+
+A. Primitive data types
+
+1. String
+2. Number
+3. Boolean
+4. Undefined
+5. Null
+6. BigInt
+7. Symbol
+
+B. Non-primitive data type
+
+1. Object
+2. Array (a special type of object)
+3. Function (a callable object)
+
+Examples:
+
+let name = "Keerthi";
+let age = 24;
+let price = 99.99;
+let isDeveloper = true;
+let result;
+let value = null;
+
+Check data type:
+
+console.log(typeof name);
+console.log(typeof age);
+console.log(typeof isDeveloper);
+
+IMPORTANT:
+typeof null returns "object" due to a historical
+JavaScript behavior.
+
+
+========================================
+4. OPERATORS
+========================================
+
+Operators perform operations on values.
+
+A. Arithmetic operators
+
++ Addition
+- Subtraction
+* Multiplication
+/ Division
+% Modulus
+** Exponentiation
+
+Example:
+
+let a = 10;
+let b = 3;
+
+console.log(a + b); // 13
+console.log(a - b); // 7
+console.log(a * b); // 30
+console.log(a / b); // 3.333...
+console.log(a % b); // 1
+console.log(a ** b); // 1000
+
+
+B. Comparison operators
+
+==  Equal value (with type conversion)
+=== Strict equality (value and type)
+!=  Not equal
+!== Strict not equal
+>   Greater than
+<   Less than
+>=  Greater than or equal
+<=  Less than or equal
+
+
+C. Logical operators
+
+&& AND
+|| OR
+!  NOT
+
+
+D. Assignment operators
+
+=   Assignment
++=  Add and assign
+-=  Subtract and assign
+*=  Multiply and assign
+/=  Divide and assign
+
+
+========================================
+5. CONDITIONAL STATEMENTS
+========================================
+
+Conditional statements execute code based on conditions.
+
+A. if
+
+let age = 20;
+
+if (age >= 18) {
+    console.log("Adult");
+}
+
+
+B. if...else
+
+let age = 16;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}
+
+
+C. else if
+
+let marks = 85;
+
+if (marks >= 90) {
+    console.log("Grade A");
+} else if (marks >= 75) {
+    console.log("Grade B");
+} else {
+    console.log("Grade C");
+}
+
+
+D. Ternary operator
+
+let age = 20;
+
+let result = age >= 18 ? "Adult" : "Minor";
+
+console.log(result);
+
+
+E. switch
+
+let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("Monday");
+        break;
+
+    case 2:
+        console.log("Tuesday");
+        break;
+
+    default:
+        console.log("Invalid day");
+}
+
+
+========================================
+6. LOOPS
+========================================
+
+Loops execute code repeatedly.
+
+A. for loop
+
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+
+B. while loop
+
+let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}
+
+
+C. do...while loop
+
+let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);
+
+
+D. break
+
+break stops the loop immediately.
+
+for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        break;
+    }
+
+    console.log(i);
+}
+
+Output:
+1
+2
+
+
+E. continue
+
+continue skips the current iteration.
+
+for (let i = 1; i <= 5; i++) {
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}
+
+Output:
+1
+2
+4
+5
+
+
+========================================
+7. FUNCTIONS
+========================================
+
+A function is a reusable block of code.
+
+A. Function declaration
+
+function greet() {
+    console.log("Hello");
+}
+
+greet();
+
+
+B. Parameters and arguments
+
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(10, 20));
+
+Here:
+a and b are parameters.
+10 and 20 are arguments.
+
+
+C. Return statement
+
+The return statement sends a value back from a function.
+
+function multiply(a, b) {
+    return a * b;
+}
+
+let result = multiply(5, 4);
+
+console.log(result);
+
+
+D. Function expression
+
+const greet = function() {
+    console.log("Hello");
+};
+
+greet();
+
+
+E. Arrow function
+
+const add = (a, b) => {
+    return a + b;
+};
+
+console.log(add(10, 20));
+
+
+F. Implicit return
+
+When an arrow function has a single expression,
+we can omit the curly braces and return keyword.
+
+const add = (a, b) => a + b;
+
+IMPORTANT:
+Arrow functions with curly braces need an explicit
+return statement if you want to return a value.
+
+
+G. Default parameters
+
+function greet(name = "Guest") {
+    console.log("Hello " + name);
+}
+
+greet();
+
+
+H. Function hoisting
+
+Function declarations can be called before their
+declaration in the same scope.
+
+greet();
+
+function greet() {
+    console.log("Hello");
+}
+
+IMPORTANT:
+Function expressions assigned to let or const
+cannot be called before initialization.
+
+
+========================================
+8. SCOPE
+========================================
+
+Scope determines where variables can be accessed.
+
+A. Global scope
+
+let name = "Keerthi";
+
+function greet() {
+    console.log(name);
+}
+
+
+B. Function scope
+
+function test() {
+    let age = 24;
+    console.log(age);
+}
+
+
+C. Block scope
+
+if (true) {
+    let message = "Hello";
+    console.log(message);
+}
+
+let and const are block scoped.
+
+
+========================================
+9. CALLBACK FUNCTIONS
+========================================
+
+A callback is a function passed as an argument
+to another function.
+
+Example:
+
+function greet(name, callback) {
+    console.log("Hello " + name);
+    callback();
+}
+
+function welcome() {
+    console.log("Welcome!");
+}
+
+greet("Keerthi", welcome);
+
+
+========================================
+10. CLOSURES
+========================================
+
+A closure is created when an inner function remembers
+and accesses variables from its outer function scope,
+even after the outer function has finished executing.
+
+Example:
+
+function counter() {
+    let count = 0;
+
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+let result = counter();
+
+console.log(result()); // 1
+console.log(result()); // 2
+console.log(result()); // 3
+
+
+========================================
+11. ARRAYS
+========================================
+
+An array stores multiple values in one variable.
+
+Example:
+
+let numbers = [10, 20, 30, 40];
+
+Array indexing starts from ZERO.
+
+console.log(numbers[0]); // 10
+console.log(numbers[1]); // 20
+
+Array length:
+
+console.log(numbers.length); // 4
+
+
+========================================
+12. ARRAY METHODS
+========================================
+
+push()       Adds element at the end.
+pop()        Removes last element.
+unshift()    Adds element at the beginning.
+shift()      Removes first element.
+
+Example:
+
+let numbers = [10, 20, 30];
+
+numbers.push(40);
+numbers.pop();
+numbers.unshift(5);
+numbers.shift();
+
+
+========================================
+13. SLICE VS SPLICE
+========================================
+
+slice():
+- Extracts elements.
+- Does not modify original array.
+- End index is excluded.
+
+splice():
+- Can add, remove, or replace elements.
+- Modifies original array.
+
+Example:
+
+let numbers = [10, 20, 30, 40];
+
+let result = numbers.slice(1, 3);
+
+console.log(result); // [20, 30]
+
+numbers.splice(1, 2);
+
+console.log(numbers); // [10, 40]
+
+
+========================================
+14. MAP, FILTER, REDUCE, FOREACH
+========================================
+
+A. map()
+
+Transforms every element and returns a new array.
+
+let numbers = [1, 2, 3];
+
+let result = numbers.map(num => num * 2);
+
+console.log(result);
+
+Output:
+[2, 4, 6]
+
+
+B. filter()
+
+Returns a new array containing matching elements.
+
+let numbers = [1, 2, 3, 4, 5];
+
+let result = numbers.filter(num => num > 3);
+
+console.log(result);
+
+Output:
+[4, 5]
+
+
+C. reduce()
+
+Combines array elements into one value.
+
+let numbers = [10, 20, 30];
+
+let result = numbers.reduce((total, num) => {
+    return total + num;
+}, 0);
+
+console.log(result);
+
+Output:
+60
+
+IMPORTANT:
+The second argument is the initial accumulator value.
+
+
+D. forEach()
+
+Executes a function for every array element.
+
+let numbers = [10, 20, 30];
+
+numbers.forEach(num => {
+    console.log(num);
+});
+
+
+========================================
+15. FIND AND FINDINDEX
+========================================
+
+find():
+Returns the first matching element.
+
+findIndex():
+Returns the index of the first matching element.
+
+Example:
+
+let numbers = [10, 20, 30, 40];
+
+console.log(numbers.find(num => num > 20));
+// 30
+
+console.log(numbers.findIndex(num => num > 20));
+// 2
+
+
+========================================
+16. SPREAD OPERATOR
+========================================
+
+The spread operator expands array elements.
+
+Example:
+
+let first = [1, 2];
+let second = [3, 4];
+
+let result = [...first, ...second];
+
+console.log(result);
+
+Output:
+[1, 2, 3, 4]
+
+
+========================================
+17. ARRAY DESTRUCTURING
+========================================
+
+Destructuring extracts elements into variables.
+
+Example:
+
+let numbers = [10, 20, 30];
+
+let [a, b, c] = numbers;
+
+console.log(a); // 10
+console.log(b); // 20
+console.log(c); // 30
+
+
+========================================
+18. IMPORTANT INTERVIEW POINTS
+========================================
+
+1. let and const are block scoped.
+2. JavaScript arrays use zero-based indexing.
+3. push() adds an element at the end.
+4. pop() removes the last element.
+5. map() transforms array elements.
+6. filter() selects matching elements.
+7. reduce() combines elements into one value.
+8. find() returns the first matching element.
+9. slice() does not modify the original array.
+10. splice() modifies the original array.
+11. Function declarations are hoisted.
+12. Arrow functions with curly braces need return
+    to return a value.
+13. Closures remember their outer function variables.
+14. continue skips an iteration.
+15. break terminates a loop.
+
+
+========================================
+19. DAY 7 FINAL ASSESSMENT
+========================================
+
+Topic: Complete Week 1 Revision
+
+Easy: 5/5
+Medium: 5/5
+Hard: 3/5
+
+TOTAL: 13/15
+
+PERCENTAGE: 86.67%
+
+Mistakes to revise:
+
+1. reduce() initial accumulator value.
+2. Chaining filter(), map(), and reduce().
+
+========================================
+WEEK 1 COMPLETED
+========================================
+
+You have completed:
+
+Day 1 - JavaScript Basics
+Day 2 - Variables and Data Types
+Day 3 - Operators and Conditions
+Day 4 - Loops
+Day 5 - Functions
+Day 6 - Arrays
+Day 7 - Final Revision and Assessment
+
+NEXT TARGET:
+Week 2 - More JavaScript Problem Solving.
+
+REMEMBER:
+Learn the concept.
+Write the code.
+Understand the output.
+Solve problems independently.
+Practice consistently.
