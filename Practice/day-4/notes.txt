@@ -1,0 +1,603 @@
+
+JAVASCRIPT WEEK 1 - DAY 4
+TOPIC: LOOPS IN JAVASCRIPT
+
+==================================================
+1. WHAT ARE LOOPS?
+==================================================
+
+A loop is used to execute a block of code repeatedly
+until a specified condition becomes false.
+
+WHY DO WE NEED LOOPS?
+
+Without loops, we need to write repeated code manually.
+Loops reduce code repetition and improve efficiency.
+
+Example:
+
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+Output:
+1
+2
+3
+4
+5
+
+
+==================================================
+2. TYPES OF LOOPS IN JAVASCRIPT
+==================================================
+
+JavaScript provides three basic types of loops:
+
+1. for loop
+2. while loop
+3. do...while loop
+
+
+==================================================
+3. FOR LOOP
+==================================================
+
+A for loop is used when we know how many times
+we want to execute a block of code.
+
+SYNTAX:
+
+for (initialization; condition; increment) {
+    // Code to execute
+}
+
+THREE IMPORTANT PARTS:
+
+1. Initialization:
+   Starting value of the loop.
+
+2. Condition:
+   Checks whether the loop should continue.
+
+3. Increment/Decrement:
+   Updates the variable after each iteration.
+
+EXAMPLE:
+
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+OUTPUT:
+1
+2
+3
+4
+5
+
+EXPLANATION:
+
+- let i = 1 starts the loop at 1.
+- i <= 5 checks the condition.
+- console.log(i) prints the value.
+- i++ increases the value by 1.
+- When i becomes 6, the condition becomes false.
+- The loop stops.
+
+PRINT EVEN NUMBERS:
+
+for (let i = 2; i <= 10; i += 2) {
+    console.log(i);
+}
+
+OUTPUT:
+2
+4
+6
+8
+10
+
+PRINT ODD NUMBERS:
+
+for (let i = 1; i <= 10; i += 2) {
+    console.log(i);
+}
+
+OUTPUT:
+1
+3
+5
+7
+9
+
+
+==================================================
+4. WHILE LOOP
+==================================================
+
+A while loop executes a block of code as long as
+the specified condition is true.
+
+SYNTAX:
+
+while (condition) {
+    // Code to execute
+}
+
+EXAMPLE:
+
+let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}
+
+OUTPUT:
+1
+2
+3
+4
+5
+
+EXPLANATION:
+
+1. Initialize i with 1.
+2. Check whether i <= 5.
+3. If true, execute the code.
+4. Increase i by 1.
+5. Repeat until the condition becomes false.
+
+IMPORTANT:
+
+Always update the loop variable when necessary.
+Otherwise, you may create an infinite loop.
+
+
+==================================================
+5. DO...WHILE LOOP
+==================================================
+
+A do...while loop executes the code at least once,
+even if the condition is initially false.
+
+SYNTAX:
+
+do {
+    // Code to execute
+} while (condition);
+
+EXAMPLE:
+
+let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);
+
+OUTPUT:
+1
+2
+3
+4
+5
+
+IMPORTANT EXAMPLE:
+
+let i = 10;
+
+do {
+    console.log(i);
+} while (i < 5);
+
+OUTPUT:
+10
+
+EXPLANATION:
+
+The do block executes first.
+After execution, JavaScript checks the condition.
+
+Therefore, do...while always executes at least once.
+
+
+==================================================
+6. DIFFERENCE BETWEEN LOOPS
+==================================================
+
+FOR LOOP:
+- Condition checked before execution.
+- Useful when iteration count is known.
+
+WHILE LOOP:
+- Condition checked before execution.
+- Useful when repetition depends on a condition.
+
+DO...WHILE LOOP:
+- Condition checked after execution.
+- Executes at least once.
+
+
+==================================================
+7. BREAK STATEMENT
+==================================================
+
+The break statement immediately terminates the
+nearest enclosing loop.
+
+EXAMPLE:
+
+for (let i = 1; i <= 5; i++) {
+
+    if (i === 3) {
+        break;
+    }
+
+    console.log(i);
+}
+
+OUTPUT:
+1
+2
+
+EXPLANATION:
+
+When i becomes 3, break stops the entire loop.
+
+
+==================================================
+8. CONTINUE STATEMENT
+==================================================
+
+The continue statement skips the current iteration
+and moves to the next iteration.
+
+EXAMPLE:
+
+for (let i = 1; i <= 5; i++) {
+
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}
+
+OUTPUT:
+1
+2
+4
+5
+
+EXPLANATION:
+
+When i becomes 3, console.log() is skipped.
+The loop continues with the next iteration.
+
+
+BREAK VS CONTINUE:
+
+BREAK:
+- Stops the entire loop.
+- Exits the loop.
+
+CONTINUE:
+- Skips the current iteration.
+- Continues with the next iteration.
+
+
+==================================================
+9. NESTED LOOPS
+==================================================
+
+A nested loop means placing one loop inside another loop.
+
+EXAMPLE:
+
+for (let i = 1; i <= 3; i++) {
+
+    for (let j = 1; j <= 2; j++) {
+
+        console.log("i:", i, "j:", j);
+
+    }
+}
+
+OUTPUT:
+i: 1 j: 1
+i: 1 j: 2
+i: 2 j: 1
+i: 2 j: 2
+i: 3 j: 1
+i: 3 j: 2
+
+EXPLANATION:
+
+- Outer loop executes 3 times.
+- Inner loop executes 2 times for every outer iteration.
+- Total executions = 3 x 2 = 6.
+
+FORMULA:
+
+Total inner loop executions =
+Outer loop iterations x Inner loop iterations.
+
+
+==================================================
+10. INFINITE LOOPS
+==================================================
+
+An infinite loop is a loop that never stops because
+its condition always remains true.
+
+INCORRECT EXAMPLE:
+
+let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+}
+
+WHY?
+
+The value of i never changes.
+The condition always remains true.
+
+CORRECT EXAMPLE:
+
+let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}
+
+IMPORTANT:
+
+Always check the loop condition and update statement.
+
+
+==================================================
+11. PATTERN PROGRAMMING
+==================================================
+
+Pattern programming improves nested loop understanding.
+
+RIGHT TRIANGLE STAR PATTERN:
+
+for (let i = 1; i <= 5; i++) {
+
+    let pattern = "";
+
+    for (let j = 1; j <= i; j++) {
+        pattern += "*";
+    }
+
+    console.log(pattern);
+}
+
+OUTPUT:
+
+*
+**
+***
+****
+*****
+
+EXPLANATION:
+
+- Outer loop controls rows.
+- Inner loop controls stars.
+- Every row prints one additional star.
+
+REVERSE STAR PATTERN:
+
+for (let i = 5; i >= 1; i--) {
+
+    let pattern = "";
+
+    for (let j = 1; j <= i; j++) {
+        pattern += "*";
+    }
+
+    console.log(pattern);
+}
+
+OUTPUT:
+
+*****
+****
+***
+**
+*
+
+
+==================================================
+12. IMPORTANT CODING PROBLEMS
+==================================================
+
+PROBLEM 1: PRINT NUMBERS FROM 1 TO 10
+
+for (let i = 1; i <= 10; i++) {
+    console.log(i);
+}
+
+
+PROBLEM 2: MULTIPLICATION TABLE
+
+let number = 5;
+
+for (let i = 1; i <= 10; i++) {
+    console.log(`${number} x ${i} = ${number * i}`);
+}
+
+
+PROBLEM 3: SUM OF FIRST 10 NATURAL NUMBERS
+
+let sum = 0;
+
+for (let i = 1; i <= 10; i++) {
+    sum += i;
+}
+
+console.log("Sum:", sum);
+
+OUTPUT:
+55
+
+
+PROBLEM 4: FACTORIAL OF A NUMBER
+
+Factorial means multiplying all positive integers
+from 1 to the given number.
+
+Example:
+
+5! = 5 x 4 x 3 x 2 x 1
+5! = 120
+
+CODE:
+
+let number = 5;
+let factorial = 1;
+
+for (let i = 1; i <= number; i++) {
+    factorial *= i;
+}
+
+console.log(factorial);
+
+OUTPUT:
+120
+
+
+PROBLEM 5: REVERSE COUNTING
+
+for (let i = 10; i >= 1; i--) {
+    console.log(i);
+}
+
+
+PROBLEM 6: SUM OF EVEN NUMBERS FROM 1 TO 10
+
+let sum = 0;
+
+for (let i = 1; i <= 10; i++) {
+
+    if (i % 2 === 0) {
+        sum += i;
+    }
+
+}
+
+console.log(sum);
+
+OUTPUT:
+30
+
+
+==================================================
+13. IMPORTANT INTERVIEW QUESTIONS
+==================================================
+
+Q1. What is a loop?
+
+A loop executes a block of code repeatedly while
+a specified condition is satisfied.
+
+Q2. What is the difference between for and while?
+
+A for loop is convenient when the iteration count
+is known. A while loop is useful when repetition
+depends on a condition.
+
+Q3. What is an infinite loop?
+
+A loop that never terminates because its condition
+never becomes false.
+
+Q4. What is the difference between break and continue?
+
+Break terminates the loop.
+Continue skips the current iteration.
+
+Q5. What is a nested loop?
+
+A loop placed inside another loop.
+
+Q6. Which loop executes at least once?
+
+do...while loop.
+
+Q7. How do you avoid an infinite loop?
+
+Use a valid termination condition and update the
+loop variable correctly.
+
+
+==================================================
+14. COMMON MISTAKES
+==================================================
+
+1. Forgetting to increment or decrement the variable.
+2. Using the wrong loop condition.
+3. Confusing break and continue.
+4. Making an infinite loop accidentally.
+5. Incorrectly calculating nested loop executions.
+6. Forgetting the semicolon after the do...while condition.
+7. Making mistakes in loop boundaries.
+
+
+==================================================
+15. DAY 4 REVISION CHECKLIST
+==================================================
+
+[ ] Understand for loops.
+[ ] Understand while loops.
+[ ] Understand do...while loops.
+[ ] Understand break.
+[ ] Understand continue.
+[ ] Understand nested loops.
+[ ] Understand infinite loops.
+[ ] Practise star patterns.
+[ ] Write multiplication table.
+[ ] Write factorial program.
+[ ] Practise output-based questions.
+[ ] Complete 15 interview MCQs.
+
+
+==================================================
+16. GITHUB COMMIT
+==================================================
+
+git add .
+git commit -m "Complete JavaScript Week 1 Day 4 - Loops"
+git push origin main
+
+
+==================================================
+17. DAY 4 LEARNING TARGET
+==================================================
+
+1. Read and understand the notes.
+2. Practise every code example.
+3. Solve 5 coding problems independently.
+4. Revise interview concepts.
+5. Complete the MCQ practice test.
+6. Push all work to GitHub.
+
+IMPORTANT RULE:
+
+Do not just copy code.
+
+Type the code yourself.
+Predict the output.
+Run it using Node.js.
+Understand why the output occurs.
+
+DAY 4 COMPLETED: JAVASCRIPT LOOPS
+
+NEXT TOPIC:
+DAY 5 - FUNCTIONS IN JAVASCRIPT
