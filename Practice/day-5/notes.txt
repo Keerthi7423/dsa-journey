@@ -1,0 +1,555 @@
+
+JAVASCRIPT WEEK 1 - DAY 5
+TOPIC: FUNCTIONS IN JAVASCRIPT
+
+==================================================
+1. WHAT IS A FUNCTION?
+==================================================
+
+A function is a reusable block of code designed to
+perform a particular task.
+
+We write a function once and call it whenever needed.
+
+WHY DO WE USE FUNCTIONS?
+
+1. Code reusability.
+2. Avoid code repetition.
+3. Better code organization.
+4. Easy debugging.
+5. Makes applications easier to maintain.
+
+EXAMPLE:
+
+function greet() {
+    console.log("Hello JavaScript");
+}
+
+greet();
+
+OUTPUT:
+Hello JavaScript
+
+
+==================================================
+2. FUNCTION DECLARATION
+==================================================
+
+A function declaration is a way to define a function
+using the function keyword.
+
+SYNTAX:
+
+function functionName() {
+    // Code
+}
+
+EXAMPLE:
+
+function greet() {
+    console.log("Welcome");
+}
+
+greet();
+
+OUTPUT:
+Welcome
+
+IMPORTANT:
+
+A function does not execute automatically.
+We must call it using its function name followed
+by parentheses.
+
+
+==================================================
+3. PARAMETERS AND ARGUMENTS
+==================================================
+
+PARAMETERS:
+
+Parameters are variables listed in a function
+definition.
+
+ARGUMENTS:
+
+Arguments are actual values passed when calling
+a function.
+
+EXAMPLE:
+
+function add(a, b) {
+    console.log(a + b);
+}
+
+add(10, 20);
+
+OUTPUT:
+30
+
+EXPLANATION:
+
+a and b are parameters.
+10 and 20 are arguments.
+
+
+==================================================
+4. RETURN STATEMENT
+==================================================
+
+The return statement sends a value back from
+a function.
+
+It also stops the execution of that function.
+
+EXAMPLE:
+
+function add(a, b) {
+    return a + b;
+}
+
+let result = add(10, 20);
+
+console.log(result);
+
+OUTPUT:
+30
+
+IMPORTANT:
+
+console.log() displays a value.
+return sends a value back to the caller.
+
+EXAMPLE:
+
+function test() {
+    return 100;
+}
+
+console.log(test());
+
+OUTPUT:
+100
+
+
+==================================================
+5. FUNCTION EXPRESSION
+==================================================
+
+A function expression is a function assigned
+to a variable.
+
+EXAMPLE:
+
+const greet = function() {
+    return "Hello";
+};
+
+console.log(greet());
+
+OUTPUT:
+Hello
+
+IMPORTANT:
+
+A function expression is not callable before
+its variable has been initialized.
+
+
+==================================================
+6. ARROW FUNCTIONS
+==================================================
+
+Arrow functions provide a shorter way to write
+functions in JavaScript.
+
+SYNTAX:
+
+const functionName = (parameters) => {
+    // Code
+};
+
+EXAMPLE:
+
+const add = (a, b) => {
+    return a + b;
+};
+
+console.log(add(10, 20));
+
+OUTPUT:
+30
+
+IMPLICIT RETURN:
+
+When an arrow function has a single expression,
+we can omit curly braces and the return keyword.
+
+EXAMPLE:
+
+const multiply = (a, b) => a * b;
+
+console.log(multiply(5, 4));
+
+OUTPUT:
+20
+
+IMPORTANT:
+
+With curly braces, an explicit return is required
+if we want to return a value.
+
+
+==================================================
+7. DEFAULT PARAMETERS
+==================================================
+
+Default parameters provide default values when
+an argument is not provided or is undefined.
+
+EXAMPLE:
+
+function greet(name = "Guest") {
+    return "Hello " + name;
+}
+
+console.log(greet());
+console.log(greet("Keerthi"));
+
+OUTPUT:
+Hello Guest
+Hello Keerthi
+
+IMPORTANT:
+
+Default parameters are used when an argument is
+missing or undefined.
+
+Passing null does not activate the default value.
+
+
+==================================================
+8. FUNCTION HOISTING
+==================================================
+
+Function declaration hoisting allows us to call
+a function before its declaration in the same scope.
+
+EXAMPLE:
+
+greet();
+
+function greet() {
+    console.log("Hello");
+}
+
+OUTPUT:
+Hello
+
+IMPORTANT:
+
+Function declarations are hoisted.
+
+Function expressions assigned to const or let
+cannot be called before initialization.
+
+
+==================================================
+9. SCOPE IN FUNCTIONS
+==================================================
+
+Scope determines where variables can be accessed.
+
+TYPES OF SCOPE:
+
+1. Global Scope
+2. Function Scope
+3. Block Scope
+4. Lexical Scope
+
+GLOBAL SCOPE:
+
+A variable declared outside functions can be
+accessed from other scopes, subject to scope rules.
+
+EXAMPLE:
+
+let name = "JavaScript";
+
+function greet() {
+    console.log(name);
+}
+
+greet();
+
+OUTPUT:
+JavaScript
+
+
+FUNCTION SCOPE:
+
+Variables declared with let and const inside
+a function are accessible within that function.
+
+EXAMPLE:
+
+function test() {
+    let age = 24;
+    console.log(age);
+}
+
+test();
+
+OUTPUT:
+24
+
+
+BLOCK SCOPE:
+
+Variables declared using let and const inside
+a block are limited to that block.
+
+EXAMPLE:
+
+if (true) {
+    let number = 10;
+    console.log(number);
+}
+
+OUTPUT:
+10
+
+
+LEXICAL SCOPE:
+
+An inner function can access variables declared
+in its outer function.
+
+EXAMPLE:
+
+function outer() {
+    let x = 10;
+
+    function inner() {
+        console.log(x);
+    }
+
+    inner();
+}
+
+outer();
+
+OUTPUT:
+10
+
+
+==================================================
+10. CALLBACK FUNCTIONS
+==================================================
+
+A callback is a function passed as an argument
+to another function.
+
+EXAMPLE:
+
+function process(callback) {
+    callback();
+}
+
+function sayHello() {
+    console.log("Hello");
+}
+
+process(sayHello);
+
+OUTPUT:
+Hello
+
+IMPORTANT:
+
+Callbacks are commonly used in:
+
+1. Event handling.
+2. Array methods.
+3. Asynchronous JavaScript.
+4. Timers.
+5. API operations.
+
+
+==================================================
+11. CLOSURES
+==================================================
+
+A closure is created when an inner function
+remembers and accesses variables from its outer
+function even after the outer function has finished.
+
+EXAMPLE:
+
+function counter() {
+    let count = 0;
+
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const result = counter();
+
+console.log(result());
+console.log(result());
+console.log(result());
+
+OUTPUT:
+1
+2
+3
+
+EXPLANATION:
+
+The inner function remembers the count variable.
+Each call increases the same count value.
+
+IMPORTANT:
+
+Closures are useful for:
+
+1. Data privacy.
+2. Maintaining state.
+3. Function factories.
+4. Counters.
+5. Event handlers.
+
+
+==================================================
+12. DIFFERENCE BETWEEN FUNCTION TYPES
+==================================================
+
+FUNCTION DECLARATION:
+- Uses the function keyword.
+- Can be called before declaration.
+- Function declaration is hoisted.
+
+FUNCTION EXPRESSION:
+- Function assigned to a variable.
+- Cannot be called before initialization
+  when assigned using const or let.
+
+ARROW FUNCTION:
+- Uses the => syntax.
+- Shorter function syntax.
+- Does not have its own this.
+- Does not have its own arguments object.
+- Cannot be used as a constructor.
+
+
+==================================================
+13. IMPORTANT INTERVIEW QUESTIONS
+==================================================
+
+Q1. What is a function?
+
+A reusable block of code designed to perform a task.
+
+Q2. What are parameters?
+
+Variables listed in a function definition.
+
+Q3. What are arguments?
+
+Actual values passed to a function.
+
+Q4. What is return?
+
+It sends a value back from a function and ends
+that function's execution.
+
+Q5. What is an arrow function?
+
+A shorter syntax for writing functions.
+
+Q6. What is a callback?
+
+A function passed as an argument to another function.
+
+Q7. What is a closure?
+
+An inner function that remembers variables from
+its outer lexical scope.
+
+Q8. What is function hoisting?
+
+Function declarations can be called before their
+declaration because of JavaScript hoisting.
+
+Q9. What are default parameters?
+
+Values used when an argument is missing or undefined.
+
+Q10. Difference between console.log and return?
+
+console.log displays output.
+return sends a value back to the caller.
+
+
+==================================================
+14. COMMON MISTAKES
+==================================================
+
+1. Forgetting to call a function.
+2. Confusing parameters and arguments.
+3. Forgetting the return keyword.
+4. Expecting console.log to return a value.
+5. Using an arrow function with curly braces
+   but forgetting return.
+6. Calling a const function expression before
+   initialization.
+7. Confusing function scope and block scope.
+8. Not understanding callback functions.
+9. Not understanding closures.
+
+
+==================================================
+15. DAY 5 REVISION CHECKLIST
+==================================================
+
+[ ] Understand function declarations.
+[ ] Understand function expressions.
+[ ] Understand arrow functions.
+[ ] Understand parameters and arguments.
+[ ] Understand return statements.
+[ ] Understand default parameters.
+[ ] Understand function hoisting.
+[ ] Understand global and function scope.
+[ ] Understand lexical scope.
+[ ] Understand callback functions.
+[ ] Understand closures.
+[ ] Solve function coding problems.
+[ ] Complete 15 interview questions.
+
+
+==================================================
+16. GITHUB COMMIT
+==================================================
+
+git add .
+git commit -m "Complete JavaScript Week 1 Day 5 - Functions"
+git push origin main
+
+
+==================================================
+17. DAY 5 LEARNING TARGET
+==================================================
+
+1. Read and understand all notes.
+2. Type all examples yourself.
+3. Practise function coding problems.
+4. Understand callbacks and closures.
+5. Revise incorrect interview questions.
+6. Push your work to GitHub.
+
+DAY 5 COMPLETED: FUNCTIONS IN JAVASCRIPT
+
+NEXT TOPIC:
+DAY 6 - ARRAYS IN JAVASCRIPT
