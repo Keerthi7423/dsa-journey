@@ -1,0 +1,57 @@
+JAVASCRIPT MASTERY — DAY 1 NOTES
+Week 1: Basics, Operators, Conditions and Loops
+Problem 1: Print your name, age and city using variables
+
+1. TASK
+Declare variables for name, age and city, then print their values using console.log().
+
+2. MY CODE
+let name = "Keerthi Kumar V";
+let age = 25;
+let city = "Bengaluru";
+
+console.log("Name:" + name);
+console.log("Age:" + age);
+console.log("City:" + city);
+
+3. RESULT
+Completed correctly.
+
+4. WHAT I LEARNED
+- Use let to declare a variable when its value may need to change.
+- Use const when a variable should not be reassigned.
+- Strings store text, while numbers store numeric values.
+- console.log() prints values to the console.
+- The + operator can join strings and values.
+- Template literals make output easier to read.
+
+Example using template literals:
+console.log(`Name: ${name}`);
+console.log(`Age: ${age}`);
+console.log(`City: ${city}`);
+
+5. MISTAKES I MADE
+- No functional mistake was identified in my submitted solution.
+- Improvement: I can use template literals instead of string concatenation to make output cleaner.
+
+6. INTERVIEW TIP
+Be ready to explain the difference between let, const and var:
+- let: block-scoped; can be reassigned.
+- const: block-scoped; cannot be reassigned.
+- var: function-scoped (or global-scoped outside a function); can be redeclared and reassigned.
+
+7. REVISION QUESTIONS
+1. What is a variable?
+2. What is the difference between let and const?
+3. What is the difference between a string and a number?
+4. What does console.log() do?
+5. How do template literals work?
+
+8. PRACTICE CHECK
+- [x] Problem 1 completed.
+- [ ] Re-solve from a blank file after 3 days.
+- [ ] Re-solve after 14 days.
+- [ ] Re-solve after 45 days.
+
+REMEMBER
+Understand the value and type you store in each variable. Prefer const by default when reassignment is not needed, and use let when reassignment is required.

@@ -1,12 +1,29 @@
 
 
-var x =7;
+// var x =7;
 
-function getName() {
-    console.log("Namaste JavaScript");
+// function getName() {
+//     console.log("Namaste JavaScript");
+// }
+
+// getName();
+// console.log(x);
+// console.log(getName);
+
+
+
+var x =1;
+
+a();
+b();
+console.log(x);
+
+function a() {
+    var x = 10;
+    console.log(x);
 }
 
-getName();
-console.log(x);
-console.log(getName);
-
+function b() {
+    var x = 100;
+    console.log(x);
+}

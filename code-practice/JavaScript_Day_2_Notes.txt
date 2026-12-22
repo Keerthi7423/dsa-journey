@@ -1,0 +1,101 @@
+JAVASCRIPT MASTERY — DAY 2 NOTES
+Week 1: Basics, Operators, Conditions and Loops
+Problem 2: Swap two variables (with a temp, then without)
+
+1. TASK
+Swap the values of two variables.
+- Part A: Use a temporary variable.
+- Part B: Do not use a temporary variable.
+
+Starting values:
+let a = 10;
+let b = 20;
+
+Expected values after swapping:
+a = 20
+b = 10
+
+2. PART A — USING A TEMPORARY VARIABLE
+let a = 10;
+let b = 20;
+
+let temp = a;
+a = b;
+b = temp;
+
+console.log(a); // 20
+console.log(b); // 10
+
+HOW IT WORKS
+1. temp = a stores the original value of a (10).
+2. a = b assigns 20 to a.
+3. b = temp assigns the saved value (10) to b.
+
+3. PART B — WITHOUT A TEMPORARY VARIABLE
+let a1 = 10;
+let b1 = 20;
+
+a1 = a1 + b1;
+b1 = a1 - b1;
+a1 = a1 - b1;
+
+console.log(a1); // 20
+console.log(b1); // 10
+
+HOW IT WORKS
+1. a1 = a1 + b1 makes a1 equal 30.
+2. b1 = a1 - b1 makes b1 equal 10.
+3. a1 = a1 - b1 makes a1 equal 20.
+
+4. MISTAKES I MADE
+First attempt:
+I wrote:
+a = 20;
+b = 10;
+
+Why it was wrong:
+- I hard-coded the expected answers.
+- I did not swap the original values through program logic.
+- This would not work correctly for arbitrary starting values.
+
+Correction:
+Use a temporary variable to preserve the original value before overwriting it.
+
+5. WHAT I LEARNED
+- Assignment happens from right to left.
+- If I overwrite a variable, its previous value is lost unless I store it first.
+- A temporary variable is a simple and readable way to swap values.
+- Arithmetic swapping works for ordinary numeric values, but can be less safe with floating-point values or very large numbers because of numeric precision/overflow concerns.
+- In real code, prefer the temporary-variable approach for clarity.
+- Both methods take O(1) time and O(1) auxiliary space.
+
+6. IMPORTANT INTERVIEW QUESTION
+Why does this not swap correctly?
+a = b;
+b = a;
+
+Answer:
+After a = b, the original value of a is lost. Then b = a simply copies the already-updated value of a into b. Both variables end up with the same value.
+
+7. TEST CASES TO TRY
+1. a = 10, b = 20  -> a = 20, b = 10
+2. a = 5, b = 15   -> a = 15, b = 5
+3. a = -5, b = 0   -> a = 0, b = -5
+4. a = 10, b = 10  -> a = 10, b = 10
+
+8. REVISION QUESTIONS
+1. Why do we need temp in Part A?
+2. What happens if we overwrite a before saving its original value?
+3. Explain each arithmetic swap step.
+4. Which approach is clearer for production code, and why?
+5. What are the time and auxiliary-space complexities?
+
+9. PRACTICE CHECK
+- [x] Problem 2, Part A completed.
+- [x] Problem 2, Part B completed.
+- [ ] Re-solve from a blank file after 3 days.
+- [ ] Re-solve after 14 days.
+- [ ] Re-solve after 45 days.
+
+REMEMBER
+Never hard-code the swapped result. Write logic that works for different starting values. Save a value before overwriting it.
